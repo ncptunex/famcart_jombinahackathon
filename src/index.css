@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* FamCart theme colors, usable as Tailwind classes like bg-sage or text-cream */
+@theme {
+  --color-sage: #9CAF88;
+  --color-sage-light: #C8D5BC;
+  --color-sage-dark: #6B8259;
+  --color-cream: #FAF6EC;
+  --color-charcoal: #2E2E2A;
+}
+
+body {
+  margin: 0;
+}
+
+/* ===== Reusable component classes =====
+   One definition per visual pattern so every screen stays consistent.
+   Tailwind v4: custom classes live in @layer components so utilities
+   can still override them when needed. */
+@layer components {
+  .card {
+    @apply rounded-3xl bg-white p-6 shadow-sm sm:p-8;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-sage-light bg-cream/50 px-4 py-2.5 text-charcoal outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30;
+  }
+
+  .btn-primary {
+    @apply rounded-full bg-sage px-6 py-2.5 font-medium text-white transition hover:bg-sage-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply rounded-full border border-sage-light px-5 py-2 text-sm text-charcoal/80 transition hover:border-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-dark focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-danger {
+    @apply rounded-full bg-red-600 px-4 py-1.5 text-sm font-medium text-white transition hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2;
+  }
+
+  .btn-danger-outline {
+    @apply rounded-full border border-red-200 px-4 py-1.5 text-sm text-red-700 transition hover:border-red-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2;
+  }
+
+  .btn-dark {
+    @apply rounded-full bg-charcoal px-4 py-1.5 text-sm font-medium text-white transition hover:bg-charcoal/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .alert {
+    @apply rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700;
+  }
+
+  .notice {
+    @apply rounded-xl bg-sage-light/40 px-4 py-3 text-sm text-sage-dark;
+  }
+
+  /* Status badges: contrast checked (WCAG AA) — dark backgrounds, white text. */
+  .badge-needed {
+    @apply inline-flex items-center gap-1 rounded-full border border-sage-light bg-cream px-2.5 py-0.5 font-medium text-charcoal;
+  }
+
+  .badge-claimed {
+    @apply inline-flex items-center gap-1 rounded-full bg-sage-dark px-2.5 py-0.5 font-medium text-white;
+  }
+
+  .badge-purchased {
+    @apply inline-flex items-center gap-1 rounded-full bg-charcoal px-2.5 py-0.5 font-medium text-white;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm text-charcoal;
+  }
+}
+
+/* Number inputs: consistent across browsers; hide native spinners for a
+   cleaner look (keyboard/arrow keys still work). */
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

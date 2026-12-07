@@ -1,7 +1,8 @@
 # FamCart
 
 > Shop together, never double-buy.
-> https://famcartjombinahackathon.vercel.app/ 
+
+https://famcartjombinahackathon.vercel.app/ 
 
 A shared grocery management platform that helps families coordinate shopping, prevent duplicate purchases and make smarter grocery-buying decisions through price comparison.
 
